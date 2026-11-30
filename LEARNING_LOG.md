@@ -174,3 +174,9 @@ Running teaching notes, written as the work happens.
 - **AIDA v2 as a pretraining non-member set:** a good idea that failed on batch. The never-seen donors were sequenced in later batches, and the control model (Geneformer, saw neither) separates the groups at 0.86. **Lesson:** run the "model that saw neither" control before interpreting any membership-by-release-date design.
 - **scGPT binning:** pretraining puts tied counts in the upper bin (`_digitize(side="one")`), while our tokenizer spread them at random. I had read the `side="both"` code path and assumed it was the one used. **Lesson:** trace the exact call in the training collator, not just the helper's options.
 - **Slow code caught:** `np.isin` on hundreds of thousands of Python strings, once per donor, took more than 10 minutes. A set lookup takes seconds.
+
+## Follow-up results (2026-11-30)
+- **Exit 0 is not success:** scGPT v2 exited 0 after both positive controls failed and nothing else ran. Read the gates, not exit codes.
+- **Attack strength:** a weak attack's null result is not evidence of safety. Shadow references raised unseen AUC at 20 donors from about 0.5-0.67 to about 0.8.
+- **Compare like targets:** I called Pearson 0.39 to 0.56 an improvement although the prediction target had changed.
+- **Branches:** I presented one branch's default as "the" pretraining code; main differs.
