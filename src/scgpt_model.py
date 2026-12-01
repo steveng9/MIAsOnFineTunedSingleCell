@@ -138,9 +138,10 @@ class ScGPTTokenizer:
     """Nonzero in-vocabulary genes, binned into 51 levels by within-cell quantiles.
 
     Binning is invariant to per-cell scaling and log1p, so raw counts give the same bins as
-    scGPT's normalize-log-bin pipeline. Tied counts: scGPT pretraining puts them all in the upper
-    bin (ties="left"); ties="random" spreads them between edges, which is what Phase 6 used (an
-    error found 2026-11-28). Random draws are seeded by cell ID, so a cell always gets the same
+    scGPT's normalize-log-bin pipeline. Tied counts: ties="left" puts them all in the upper
+    bin (scGPT dev-temp default), ties="random" spreads them between edges (main-branch default). It is
+    unknown which the checkpoint was trained with. We used "random" everywhere except exp_scgpt_v2.
+    Random draws are seeded by cell ID, so a cell always gets the same
     tokens. Cells with more than 1,199 genes are
     subsampled (seeded by cell ID) to fit 1,200 tokens with the <cls> token first.
     """
@@ -152,8 +153,6 @@ class ScGPTTokenizer:
         self.ids = np.array([vocab.get(g, -1) if g not in dup else -1 for g in names], dtype=np.int64)
         self.keep = np.flatnonzero(self.ids >= 0)
         self.n_bins, self.max_len, self.seed = n_bins, max_len, seed
-        # "left" matches scGPT pretraining (preprocess._digitize side="one": ties share the upper bin).
-        # "random" spreads ties between edges; Phases 6 and the fixed-epoch run used it.
         assert ties in ("random", "left")
         self.ties = ties
         self.cls_id, self.pad_id = vocab["<cls>"], vocab["<pad>"]

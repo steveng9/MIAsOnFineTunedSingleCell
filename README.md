@@ -2,7 +2,7 @@
 
 When a single-cell foundation model is fine-tuned on a small donor cohort, does it memorize those donors? This project measures how that changes with the number and shape of the trained parameters, and compares fine-tuning with in-context learning, where no weights change.
 
-**Status (2026-11-30):** Phases 1-6 and the follow-ups have run. scGPT results are provisional (tokenization unresolved). Start with the overview and corrections log in RESULTS.md. See [RESULTS.md](RESULTS.md).
+**Status (2026-12-01):** Phases 1-6 and follow-ups have run; round 3 (shadow attacks, Olmo cell sentences) is running. Read [docs/STUDY_GUIDE.md](docs/STUDY_GUIDE.md) first. scGPT results are provisional (tokenization unresolved). Start with the overview and corrections log in RESULTS.md. See [RESULTS.md](RESULTS.md).
 
 ## Design
 

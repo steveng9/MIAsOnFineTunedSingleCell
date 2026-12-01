@@ -1,4 +1,7 @@
-"""Does matching scGPT's pretraining preprocessing make the base model better? (CPU check)
+"""NOTE (2026-11-30): the branches differ in tie rule and it is unknown which trained the checkpoint;
+the Pearson values below compare different targets, so they do not show an improvement.
+
+Does matching scGPT's pretraining preprocessing make the base model better? (CPU check)
 
 Two differences from the pretraining pipeline (dev-temp data_collator.py, preprocess.binning,
 data/cellxgene/process_allcounts.py):

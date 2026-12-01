@@ -1,10 +1,8 @@
-"""scGPT with pretraining-matched binning (ties in the upper bin, as scGPT's preprocess._digitize).
+"""scGPT with deterministic tie binning (ties in the upper bin, the dev-temp branch default).
 
-Phase 6 spread tied counts at random between bin edges, so hidden-bin targets for low counts were
-partly noise. With pretraining-style ties the base model's Pearson on hidden bins rises from about
-0.39 to 0.56 (scripts/test_scgpt_binning.py). This reruns the Phase 6 core: positive controls, then
-50 donors, trials 1-3, head, last2, full, LoRA r8 and r64, base, and the null, early stopping as before.
-Rows: results/metrics_scgpt_v2.csv; scores in scores/scgpt_v2/.
+It is unknown which tie rule the checkpoint was trained with, and comparing base-model Pearson across
+rules compares different targets. Both positive controls FAILED under this rule (AIDA 0.74, OneK1K 0.53),
+so no 50-donor runs exist. Rows: results/metrics_scgpt_v2.csv.
 """
 import os
 import sys

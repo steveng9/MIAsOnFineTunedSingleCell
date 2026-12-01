@@ -180,3 +180,11 @@ Running teaching notes, written as the work happens.
 - **Attack strength:** a weak attack's null result is not evidence of safety. Shadow references raised unseen AUC at 20 donors from about 0.5-0.67 to about 0.8.
 - **Compare like targets:** I called Pearson 0.39 to 0.56 an improvement although the prediction target had changed.
 - **Branches:** I presented one branch's default as "the" pretraining code; main differs.
+
+## Round 3 (from 2026-12-01)
+- **Why these runs:** Steven asked for state-of-the-art techniques to explain later. The Ai2 CellOLMo posting (read 2026-12-01) asks for language grounding tested against cell-only and text-free baselines, held-out donors, and why training beat in-context learning. The Olmo experiment answers exactly that at small scale.
+- **OLMo-2 1B, not Olmo 3 7B:** 1B trains in minutes on one GPU, so 3 trials, shadows and controls are affordable. 7B (about 15 GB) is feasible later.
+- **Permuted baseline, first version wrong:** permuting over the whole vocabulary gave common genes rare names; prompts grew from 173 to 250 tokens. Fixed by permuting among top-50 genes within equal token length. **Lesson:** a text-free control must match the real arm in length and word type.
+- **Matched null:** each shadow is attacked as if it were the target, using the others as references. No extra null runs. They share donors, so nulls aren't independent.
+- **OneK1K labels are cluster numbers** (found while checking labels). The grounding question can only be asked on AIDA.
+- **Few-shot limit:** 14 labeled examples plus a query is about 2,600 tokens of OLMo-2's 4,096. AIDA has 33 types, so 19 types get no example.

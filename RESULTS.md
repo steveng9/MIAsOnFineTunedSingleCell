@@ -183,6 +183,8 @@ Seen AUC rises with learning rate for every config. At **equal** learning rate 1
 | last2 | 0.84 | 0.85 | 1.05M |
 | LoRA r64 | 0.82 | 0.83 | 1.38M |
 
+> **Superseded 2026-11-30:** true only at equal rates; see corrections log.
+
 **Reading:** at matched learning rate and similar parameter counts, LoRA and freezing leak about the same. The Phase 2-3 gap (LoRA higher) was the learning-rate confound flagged there. The grid uses LoRA at 1e-3 and head at 1e-4, neither of which is the validation-best rate, so cross-family comparisons in the grid tables above carry that confound too. Within-family trends are unaffected.
 
 ### Reading
@@ -232,7 +234,7 @@ Macro-F1 is on holdout donors. Unseen SDs are 0.01-0.11, and the permutation SD 
 - **kNN in-context learning is the leakiest method tested.** The support cells are stored verbatim, and each one is its own nearest neighbour, so the attacker identifies seen cells perfectly. It also has much lower F1 than any fine-tuned model.
 - **Prototypes** average cells away, so leakage drops as k grows (0.80 at k = 50 to 0.63 with all cells on AIDA). But F1 stays near 0.3.
 - **Among fine-tuned models,** head-only is the least leaky (0.53-0.64) but gives up 0.2 F1. LoRA r8 has the best F1 and leaks less than full or last2 on OneK1K, but not on AIDA.
-- **Unseen-cell AUC is 0.50-0.57 for every method.** On AIDA it is 0.54-0.57 for every method alike, including head and prototypes. Meanwhile the reference-only unseen null sits at 0.44-0.46, and the calibrated score adds the reference loss, so that offset pushes the calibrated AUC up by about the same amount. No method shows donor-level leakage beyond this shared offset.
+- (Calibrated attack only; no shadow attack was run for Phase 5.) **Unseen-cell AUC is 0.50-0.57 for every method.** On AIDA it is 0.54-0.57 for every method alike, including head and prototypes. Meanwhile the reference-only unseen null sits at 0.44-0.46, and the calibrated score adds the reference loss, so that offset pushes the calibrated AUC up by about the same amount. No method shows donor-level leakage beyond this shared offset.
 - Utility vs leakage: no method dominates. The useful contrast is "where are member cells stored": verbatim (kNN: worst), averaged (prototypes, head), or diffused into weights (full, LoRA).
 
 ### Caveats
@@ -244,6 +246,8 @@ Macro-F1 is on holdout donors. Unseen SDs are 0.01-0.11, and the permutation SD 
 ## Pretraining overlap
 
 The protocol asked whether OneK1K and AIDA donors were in the models' pretraining data. Checked 2026-11-27 using public metadata only (no cell data left the machine).
+
+> **Caution 2026-11-30:** "members" here means very likely pretraining members; the release scGPT used is a week older than the one checked.
 
 - **scGPT whole-human:** pretrained on normal (non-disease) cells from the CELLxGENE Census, version `2023-05-08` (`external/scGPT/data/cellxgene/data_config.py`). That weekly build is no longer hosted. The nearest long-term release, `2023-05-15`, contains:
   - **OneK1K:** dataset `3faad104-2ab8-4434-816d-474d8d2641db`, 981 donors, all labelled `normal` and primary data. All 981 match our donor IDs. The dataset is also listed by name in the scGPT repo's `metainfo.json`, and it was on CELLxGENE from 2022-04-08.
@@ -291,6 +295,8 @@ The other configs, over 3 trials: last1, last4, and LoRA r1/2/4/16/32 give 0.55-
 - **Different objective and score scale from Geneformer.** scGPT uses MSE on bins; Geneformer uses cross-entropy on gene ranks. Cross-model comparisons are qualitative.
 - **Pooled AUCs only.** Stratified (within-country or within-pool) scoring has not been run for scGPT.
 
+> The list below is from 2026-11-28; items 1, 3-6, 8, 9 have since been run. See round 3 for what is open.
+
 ## Open questions and next ideas
 
 1. **Fixed-epoch scGPT vs Geneformer.** Train both for the same number of epochs (no early stopping) at 50 donors. This separates "scGPT resists memorization" from "scGPT stopped early".
@@ -326,6 +332,8 @@ AIDA uses the within-country AUC and OneK1K the pooled AUC (OneK1K within-pool v
 **Reading:**
 - At 10-20 donors, fine-tuning makes a member's *other* cells look more familiar, by about 0.1-0.18 AUC over the null in both datasets.
 - That effect is nearly the same for head-only (92k parameters) as for full fine-tuning (10.3M), while exact-cell leakage differs hugely between them. A plausible reading: donor-level signal comes from a few directions specific to each donor (for example their expression baseline), which even the output layer can learn. Exact-cell memorization needs capacity.
+> **Superseded:** the next line is for the calibrated attack only; shadow attacks at 50+ donors are running (round 3).
+
 - From 50 donors on, it is at most +0.05.
 
 **Why the AIDA 10-donor null is high:** per trial it is 0.52, 0.74, 0.43, 0.74, 0.58 (`results/null_diagnostic_10d.csv`, `scripts/diagnose_null_10d.py`). None of the following accounts for it consistently: cell-type composition (type-centering barely changes it), age, cells per donor, or country mix. It is within the overdispersion seen at 20 donors (0.24-0.65), so the paired comparison above is the right correction.
@@ -461,3 +469,10 @@ full 0.87 / 0.93, last2 0.84 / 0.91, LoRA r8 0.86 / 0.77, head 0.59 / 0.65, kNN 
 - "LoRA is no leakier than freezing": true at equal rate, not at validation-best rates.
 - "Every donor was in scGPT's pretraining": very likely, not verified.
 - The paired-null and type-centering analyses were chosen after seeing nulls misbehave; treat them as exploratory.
+
+## Round 3 (started 2026-12-01, running; results will be added here)
+
+Queue `scripts/launch_round3.sh`, status in `logs/chain.status`. Design notes in `LEARNING_LOG.md`; plain-language explanations in `docs/STUDY_GUIDE.md`.
+1. `exp_scgpt_tienoise.py` to `results/scgpt_tienoise.csv`: does scGPT's AUC survive redrawn tie noise?
+2. `exp_shadow_scale.py` to `results/shadow_scale.csv`: shadow attack at 20, 50, 100 (both datasets) and 200 donors (OneK1K). AIDA 200 is impossible: no donors remain outside its split. Nulls are matched (same config, size, stopping rule).
+3. `exp_olmo.py` to `results/olmo_utility.csv` and `results/olmo_privacy.csv`: instruction-tuned OLMo-2 1B on cell sentences vs a permuted-gene-name baseline vs zero- and few-shot prompting. OneK1K labels are cluster numbers, so grounding claims come from AIDA only.
