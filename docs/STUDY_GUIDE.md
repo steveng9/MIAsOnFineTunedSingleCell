@@ -56,6 +56,15 @@ Two threat models, kept separate throughout:
 - **Why few-shot:** the gap between few-shot and fine-tuned is what training bought over in-context learning. The comparison is uneven: few-shot sees at most 14 examples because of the context window, while fine-tuning sees thousands.
 - **Privacy:** does the fine-tuned language model leak its donors, and does it leak more when trained on every token (more memorization targets) than on the answers alone?
 
+### Round 3 results so far (details in RESULTS.md)
+- **scGPT:** memorizes real content. Redrawn noise keeps seen AUC at 0.91-1.00.
+- **20 donors:** with nulls trained the same way (about 0.51), unseen-cell AUC is 0.72-0.81. Donor-level leakage is real here.
+- **Olmo:**
+  - **Instruction tuning works:** AIDA F1 0.41-0.46, accuracy about 0.67.
+  - **Real gene names barely beat permuted names** (+0.01-0.05).
+  - **It leaks its donors under a shadow attack:** seen 1.00, unseen up to 0.87.
+  - **The prompting comparison is pending:** my first scoring was unfair to prompting, and a re-run is queued.
+
 ## 6. Questions to be able to answer aloud
 
 1. Why fine-tune instead of prompting? (Section 5, few-shot vs fine-tuned, and what each costs in privacy.)

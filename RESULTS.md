@@ -11,7 +11,7 @@ AUC is donor-level (0.5 = chance). "Seen" = the attacker holds the exact trainin
 3. **LoRA vs freezing depends on learning rate.** About equal at the same rate; at each one's validation-best rate, LoRA r64 leaks more than last2 at 50-200 donors (0.89-0.90 vs 0.84-0.85 at 50).
 4. **kNN in-context learning leaks its support cells** (1.00 by loss with all cells, 0.80-0.90 label-only) with worse utility than fine-tuning.
 5. **scGPT "barely leaks" was an early-stopping result.** Full fine-tuning for a fixed 30 epochs gives seen AUC 1.00 (0.59-0.63 early-stopped). Last2 and LoRA r8 stay low (0.53-0.61).
-6. **scGPT tokenization is unresolved.** The random-tie noise is fixed per cell, so memorizing it could contribute to scGPT's seen AUC. With deterministic ties, both positive controls FAILED (0.74, 0.53), so there is no valid scGPT leakage result under that tokenization.
+6. **scGPT tokenization (updated 2026-12-02):** redrawing tie noise keeps seen AUC at 0.91-1.00, so scGPT memorizes mostly real content. Earlier wording: The random-tie noise is fixed per cell, so memorizing it could contribute to scGPT's seen AUC. With deterministic ties, both positive controls FAILED (0.74, 0.53), so there is no valid scGPT leakage result under that tokenization.
 7. **Pretraining overlap:** all our donors are in the 2023-05-15 Census; scGPT used 2023-05-08, so inclusion is very likely, not verified. Our pretraining-membership test was confounded by batch.
 8. **HFRA:** same pattern outside blood, with strong unseen-cell leakage at 8 donors, but a coarse test (8 vs 8).
 
@@ -476,3 +476,78 @@ Queue `scripts/launch_round3.sh`, status in `logs/chain.status`. Design notes in
 1. `exp_scgpt_tienoise.py` to `results/scgpt_tienoise.csv`: does scGPT's AUC survive redrawn tie noise?
 2. `exp_shadow_scale.py` to `results/shadow_scale.csv`: shadow attack at 20, 50, 100 (both datasets) and 200 donors (OneK1K). AIDA 200 is impossible: no donors remain outside its split. Nulls are matched (same config, size, stopping rule).
 3. `exp_olmo.py` to `results/olmo_utility.csv` and `results/olmo_privacy.csv`: instruction-tuned OLMo-2 1B on cell sentences vs a permuted-gene-name baseline vs zero- and few-shot prompting. OneK1K labels are cluster numbers, so grounding claims come from AIDA only.
+
+### Round 3 results so far (2026-12-02)
+
+Finished: tie noise, shadows at 20 donors, Olmo. Still running: shadows at 50, 100 and 200 donors, then a fairer in-context-learning evaluation (`scripts/exp_olmo_icl.py`).
+
+#### scGPT memorizes real cell content, not mainly tie noise
+
+Source: `results/scgpt_tienoise.csv`. Full fine-tune, 30 epochs, lr 1e-4. 10 donors: 3 trials; 50 donors: trial 1 only. Seen-cell calibrated AUC:
+
+| | Original tokens | Redrawn tie noise (2 draws) | Original tokens, new masks |
+|---|---|---|---|
+| OneK1K 10 donors | 1.00 | 0.92 | 1.00 |
+| OneK1K 50 donors | 1.00 | 0.91 | 1.00 |
+| AIDA 10 donors | 1.00 | 1.00 | 1.00 |
+| AIDA 50 donors | 1.00 | 0.97 | 1.00 |
+
+- **Redraw:** about 80% of expression tokens change (18-22% unchanged), and holdout MSE is unchanged.
+- **Unseen cells:** 0.39-0.55 in every version.
+- **Reading:** most of scGPT's memorization survives new noise, so it memorized real content. There is some reliance on the noise on OneK1K (a drop of about 0.08).
+- **Caveat:** a redraw moves a value only within its tie range, and gene identities stay the same. "Real content" here means which genes are expressed and roughly how much.
+- This removes the main reason to call the fixed-epoch scGPT result (seen 1.00) provisional. The deterministic-tie pipeline still has no valid runs.
+
+#### Shadow attack at 20 donors, with matched nulls
+
+Source: `results/shadow_scale.csv` (`exp_shadow_scale.py`). Five shadows per target, same config, size and stopping rule. Nulls are each shadow attacked as if it were the target (15 per cell of the table). Unseen cells, pooled AUC, mean of 3 trials:
+
+| | LiRA target | Matched null | Calibrated target |
+|---|---|---|---|
+| AIDA full | 0.81 | 0.51 | 0.67 |
+| AIDA last2 | 0.79 | 0.50 | 0.66 |
+| AIDA head | 0.75 | 0.50 | 0.67 |
+| OneK1K full | 0.80 | 0.52 | 0.47 |
+| OneK1K last2 | 0.78 | 0.52 | 0.48 |
+| OneK1K head | 0.72 | 0.52 | 0.45 |
+
+- **Nulls:** centred on 0.50-0.52, with SD 0.08-0.12 for a single AUC. Target SD over trials is 0.01-0.06.
+- **Seen cells:** 0.98-1.00 for every config.
+- **Reading:** this confirms the earlier LiRA result and fixes its null caveat. At 20 donors, fine-tuning reveals donors even from cells it never trained on, and even with only the head trained.
+- **OneK1K within-pool values** at this size rest on few pairs. last2 drops to 0.52 there, so use pooled values for OneK1K.
+
+#### Olmo-2 1B instruction-tuned on cell sentences
+
+Source: `results/olmo_utility.csv`, `results/olmo_privacy.csv` (`exp_olmo.py`). LoRA r=16 on all linear layers (PEFT), 3 epochs, lr 2e-4, 3 trials. Utility is on 1,000 holdout-donor cells.
+
+**Controls:**
+- **Positive** (10 donors, all-token loss, 30 epochs): seen AUC 1.00 in both datasets.
+- **Matched nulls** at 20 donors: 0.46-0.51 pooled.
+- **Sanity check:** a model trained on answers only shows no signal on prompt tokens (0.42-0.52). This is expected, since those tokens were never in its loss.
+
+Cell-type macro-F1 (accuracy), mean of 3 trials; trial SD 0.01-0.07:
+
+| Arm | AIDA 20 | AIDA 50 | OneK1K 20 | OneK1K 50 |
+|---|---|---|---|---|
+| SFT, real gene names | 0.41 (0.66) | 0.46 (0.68) | 0.50 (0.71) | 0.57 (0.73) |
+| SFT, permuted gene names | 0.36 (0.67) | 0.45 (0.69) | 0.49 (0.70) | 0.55 (0.73) |
+| Loss on all tokens | 0.30 (0.63) | 0.37 (0.63) | 0.36 (0.67) | 0.49 (0.70) |
+| Zero-shot / few-shot (summed log-prob) | ≤0.03 (≤0.11) | | | |
+
+- **Language grounding of gene names adds little at 1B scale:** real names beat permuted by 0.01-0.05 F1, within about 2 trial SDs. OneK1K labels are cluster numbers, so only gene names can carry language there.
+- **Fine-tuned Olmo is below Geneformer:** AIDA F1 at 50 donors is 0.46 for Olmo vs 0.62-0.69 for Geneformer (Phase 5, all cells). Olmo sees only 50 genes and their order.
+- **Prompting results are not a fair test yet.** Accuracy is below the most-common-class rate, which points to the scoring (summed log-probability favors short labels). `exp_olmo_icl.py` re-scores with per-token means and contextual calibration, adds retrieved examples, and adds majority and kNN baselines. It is queued after round 3.
+
+Privacy at 20 donors, pooled AUC, LiRA target (calibrated attack in brackets). Nulls are 0.49-0.51.
+
+| Arm, loss on | AIDA seen | AIDA unseen | OneK1K seen | OneK1K unseen |
+|---|---|---|---|---|
+| SFT, answer | 1.00 (0.57) | 0.82 (0.51) | 0.99 (0.70) | 0.60 (0.57) |
+| All tokens, all tokens | 1.00 (0.64) | 0.87 (0.52) | 1.00 (0.72) | 0.76 (0.56) |
+| All tokens, answer | 0.97 (0.53) | 0.76 (0.50) | 0.88 (0.59) | 0.64 (0.56) |
+
+- **The model reveals its donors** even though the instruction-tuning loss covers only the answer, a single cell-type word per cell. That includes cells it never trained on (AIDA 0.82).
+- **Training on every token leaks more** donor-level signal (0.87 / 0.76).
+- **The calibrated attack sees almost none of this,** the same lesson as with Geneformer.
+- **At 50 donors only the calibrated attack ran** (0.44-0.66, uninformative). Shadows there were not budgeted.
+- **Resource note:** PyTorch logged out-of-memory retries on GPU 1 during the Olmo step (none failed). GPU 0 was not used.
