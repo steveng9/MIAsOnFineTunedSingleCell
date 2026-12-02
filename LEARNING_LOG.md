@@ -191,4 +191,4 @@ Running teaching notes, written as the work happens.
 - **2026-12-02, Olmo done:** prompting scored below the most-common-class rate. That's my scoring, not proof that ICL fails, so I wrote `exp_olmo_icl.py` (contextual calibration, retrieval, baselines) instead of reporting "fine-tuning wins". **Lesson:** a baseline below trivial means check the evaluator first.
 - **Surprise:** instruction tuning with a one-word answer per cell still gives seen AUC 1.00 and AIDA unseen AUC 0.82 under LiRA. The model memorizes the prompt-to-answer mapping per donor. The prompt tokens themselves carry no signal (0.42-0.52), as they should, since they weren't in the loss.
 - **Tie noise:** redrawing about 80% of scGPT tokens drops seen AUC only from 1.00 to 0.91-1.00. The scGPT caveat shrinks.
-- **Number to show:** LoRA r=16 on all 7 linear types of OLMo-2 1B is about 11M trainable parameters, about 0.8% of 1.48B. The adapter is about 45 MB in fp32.
+- **Number to show:** LoRA r=16 on all 7 linear types of OLMo-2 1B is 16 layers x 16 x (4 x (2048+2048) + 2 x (2048+8192) + (8192+2048)) = 12.06M trainable parameters, 0.81% of 1.48B; about 48 MB in fp32.
