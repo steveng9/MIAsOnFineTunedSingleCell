@@ -7,7 +7,7 @@ All numbers below are **preliminary**: few trials (1-5), one training seed per r
 AUC is donor-level (0.5 = chance). "Seen" = the attacker holds the exact training cells; "unseen" = other cells of the same donors. This replaces earlier overviews; corrections are listed at the end of the file.
 
 1. **Exact-cell leakage (Geneformer) rises with trained parameters and falls with cohort size.** Full fine-tuning: 1.00 to 50 donors, 0.88-0.91 pooled at 200.
-2. **Donor-level leakage is real in small cohorts, and the calibrated attack understates it.** At 20 donors a shadow-model attack gets unseen AUC 0.72-0.81 pooled in both datasets (calibrated: 0.45-0.67; LiRA on a null model: 0.44-0.55). Even head-only leaks. Shadow attacks at 50+ donors have NOT been run, so the weak calibrated results there do not establish safety.
+2. **Donor-level leakage is real in small cohorts, and the calibrated attack understates it.** At 20 donors a shadow-model attack gets unseen AUC 0.72-0.81 pooled in both datasets (calibrated: 0.45-0.67; LiRA on a null model: 0.44-0.55). Even head-only leaks. Update 2026-12-03: at 50 donors the shadow attack still gives unseen AUC 0.65-0.71 vs a matched null of 0.50, so leakage persists; 100-200 running.
 3. **LoRA vs freezing depends on learning rate.** About equal at the same rate; at each one's validation-best rate, LoRA r64 leaks more than last2 at 50-200 donors (0.89-0.90 vs 0.84-0.85 at 50).
 4. **kNN in-context learning leaks its support cells** (1.00 by loss with all cells, 0.80-0.90 label-only) with worse utility than fine-tuning.
 5. **scGPT "barely leaks" was an early-stopping result.** Full fine-tuning for a fixed 30 epochs gives seen AUC 1.00 (0.59-0.63 early-stopped). Last2 and LoRA r8 stay low (0.53-0.61).
@@ -551,3 +551,19 @@ Privacy at 20 donors, pooled AUC, LiRA target (calibrated attack in brackets). N
 - **The calibrated attack sees almost none of this,** the same lesson as with Geneformer.
 - **At 50 donors only the calibrated attack ran** (0.44-0.66, uninformative). Shadows there were not budgeted.
 - **Resource note:** PyTorch logged out-of-memory retries on GPU 1 during the Olmo step (none failed). GPU 0 was not used.
+
+#### Shadow attack at 50 donors (2026-12-03)
+
+Same design as at 20 donors (`results/shadow_scale.csv`). Pooled AUC, mean of 3 trials; LiRA target vs matched null, calibrated target in brackets:
+
+| | Unseen AIDA | Unseen OneK1K | Seen AIDA | Seen OneK1K |
+|---|---|---|---|---|
+| full | 0.71 (0.51) | 0.67 (0.57) | 1.00 | 1.00 |
+| last2 | 0.68 (0.51) | 0.67 (0.55) | 1.00 | 1.00 |
+| head | 0.65 (0.50) | 0.66 (0.54) | 0.92 | 0.98 |
+| matched null | 0.50 | 0.50 | 0.50 | 0.50 |
+
+- **Null:** SD of a single null AUC is 0.04-0.05 at 50 donors (0.10-0.12 at 20). The targets sit 3-5 SDs above it in every trial (trial range 0.63-0.73).
+- **AIDA within-country:** 0.70-0.75, so this isn't country batch.
+- **Reading:** donor-level leakage shrinks from about 0.72-0.81 at 20 donors to 0.65-0.71 at 50, but does not vanish. The earlier "fades by 50 donors" came from the calibrated attack, which reads 0.50-0.57 here. Even head-only training reveals donors from their unseen cells (0.65-0.66), and seen-cell AUC for head is 0.92-0.98 vs 0.66 with the calibrated attack.
+- 100 donors (both datasets) and 200 (OneK1K) are running.

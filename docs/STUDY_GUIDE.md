@@ -58,6 +58,7 @@ Two threat models, kept separate throughout:
 
 ### Round 3 results so far (details in RESULTS.md)
 - **scGPT:** memorizes real content. Redrawn noise keeps seen AUC at 0.91-1.00.
+- **50 donors (new):** unseen-cell AUC is still 0.65-0.71, vs a null of 0.50. Leakage shrinks with cohort size but hasn't vanished by 50.
 - **20 donors:** with nulls trained the same way (about 0.51), unseen-cell AUC is 0.72-0.81. Donor-level leakage is real here.
 - **Olmo:**
   - **Instruction tuning works:** AIDA F1 0.41-0.46, accuracy about 0.67.
