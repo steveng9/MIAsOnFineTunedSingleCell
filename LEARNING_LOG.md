@@ -193,3 +193,4 @@ Running teaching notes, written as the work happens.
 - **Tie noise:** redrawing about 80% of scGPT tokens drops seen AUC only from 1.00 to 0.91-1.00. The scGPT caveat shrinks.
 - **Number to show:** LoRA r=16 on all 7 linear types of OLMo-2 1B is 16 layers x 16 x (4 x (2048+2048) + 2 x (2048+8192) + (8192+2048)) = 12.06M trainable parameters, 0.81% of 1.48B; about 48 MB in fp32.
 - **2026-12-03, shadows at 50 donors:** unseen AUC 0.65-0.71 vs null 0.50 (SD 0.05). The calibrated attack read 0.50-0.57 on the same models. This is the clearest example in the project of a weak attack hiding a real effect. The null SD halves from 20 to 50 donors, as expected with more donors per side.
+- **2026-12-04, shadows at 100 donors:** unseen AUC 0.59-0.64, null 0.50 (SD 0.04). Decline is roughly 0.78, then 0.68, then 0.62 for 20, 50 and 100 donors. OneK1K 200 is running; AIDA 200 is impossible (no outside donors).

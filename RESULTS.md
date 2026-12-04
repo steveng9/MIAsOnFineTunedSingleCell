@@ -567,3 +567,17 @@ Same design as at 20 donors (`results/shadow_scale.csv`). Pooled AUC, mean of 3 
 - **AIDA within-country:** 0.70-0.75, so this isn't country batch.
 - **Reading:** donor-level leakage shrinks from about 0.72-0.81 at 20 donors to 0.65-0.71 at 50, but does not vanish. The earlier "fades by 50 donors" came from the calibrated attack, which reads 0.50-0.57 here. Even head-only training reveals donors from their unseen cells (0.65-0.66), and seen-cell AUC for head is 0.92-0.98 vs 0.66 with the calibrated attack.
 - 100 donors (both datasets) and 200 (OneK1K) are running.
+
+#### Shadow attack at 100 donors (2026-12-04)
+
+Pooled AUC, mean of 3 trials; LiRA target (calibrated in brackets). Matched null 0.50, SD of one null AUC 0.04.
+
+| | Unseen AIDA | Unseen OneK1K | Seen AIDA | Seen OneK1K |
+|---|---|---|---|---|
+| full | 0.64 (0.52) | 0.61 (0.49) | 1.00 (0.96) | 1.00 (0.98) |
+| last2 | 0.63 (0.52) | 0.63 (0.49) | 0.96 (0.74) | 1.00 (0.70) |
+| head | 0.59 (0.52) | 0.61 (0.49) | 0.85 (0.59) | 0.95 (0.57) |
+
+- **Trial range:** 0.54-0.67. The AIDA within-country values are 0.64-0.69.
+- **Trend in unseen-cell (donor-level) AUC:** about 0.78 at 20 donors, 0.68 at 50, 0.62 at 100 (mean of configs and datasets). It falls steadily but is still 2.5-3.5 null SDs above 0.5 at 100 donors.
+- **Head-only training:** the shadow attack gets 0.85-0.95 on seen cells, against 0.57-0.59 for the calibrated attack.
