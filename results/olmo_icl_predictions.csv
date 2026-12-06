@@ -1,0 +1,507 @@
+dataset,trial,method,scoring,label,count
+aida,1,majority_class,none,CD14-positive monocyte,500
+aida,1,knn_vote_genesets,none,naive thymus-derived CD4-positive alpha-beta T cell,118
+aida,1,knn_vote_genesets,none,CD14-positive monocyte,81
+aida,1,knn_vote_genesets,none,CD16-positive CD56-dim natural killer cell human,70
+aida,1,knn_vote_genesets,none,central memory CD4-positive alpha-beta T cell,45
+aida,1,knn_vote_genesets,none,naive thymus-derived CD8-positive alpha-beta T cell,42
+aida,1,knn_vote_genesets,none,CD8-positive alpha-beta cytotoxic T cell,42
+aida,1,knn_vote_genesets,none,CD14-low CD16-positive monocyte,25
+aida,1,knn_vote_genesets,none,CD8-positive alpha-beta memory T cell,14
+aida,1,knn_vote_genesets,none,memory B cell,12
+aida,1,knn_vote_genesets,none,effector memory CD4-positive alpha-beta T cell,10
+aida,1,knn_vote_genesets,none,gamma-delta T cell,10
+aida,1,knn_vote_genesets,none,naive B cell,6
+aida,1,knn_vote_genesets,none,platelet,6
+aida,1,knn_vote_genesets,none,mucosal invariant T cell,5
+aida,1,knn_vote_genesets,none,CD4-positive alpha-beta cytotoxic T cell,4
+aida,1,knn_vote_genesets,none,plasmacytoid dendritic cell,3
+aida,1,knn_vote_genesets,none,CD1c-positive myeloid dendritic cell,3
+aida,1,knn_vote_genesets,none,mature B cell,1
+aida,1,knn_vote_genesets,none,CD4-positive alpha-beta T cell,1
+aida,1,knn_vote_genesets,none,plasma cell,1
+aida,1,knn_vote_genesets,none,T cell,1
+aida,1,zero_shot,sum,T cell,492
+aida,1,zero_shot,sum,B cell,8
+aida,1,zero_shot,mean,plasmacytoid dendritic cell,500
+aida,1,zero_shot,calibrated,double negative T regulatory cell,477
+aida,1,zero_shot,calibrated,central memory CD4-positive alpha-beta T cell,22
+aida,1,zero_shot,calibrated,memory B cell,1
+aida,1,few_shot_random,sum,gamma-delta T cell,500
+aida,1,few_shot_random,mean,gamma-delta T cell,422
+aida,1,few_shot_random,mean,central memory CD4-positive alpha-beta T cell,72
+aida,1,few_shot_random,mean,naive thymus-derived CD4-positive alpha-beta T cell,6
+aida,1,few_shot_random,calibrated,double negative T regulatory cell,462
+aida,1,few_shot_random,calibrated,plasmacytoid dendritic cell,20
+aida,1,few_shot_random,calibrated,effector memory CD4-positive alpha-beta T cell,11
+aida,1,few_shot_random,calibrated,central memory CD4-positive alpha-beta T cell,4
+aida,1,few_shot_random,calibrated,CD16-positive CD56-dim natural killer cell human,2
+aida,1,few_shot_random,calibrated,CD16-negative CD56-bright natural killer cell human,1
+aida,1,few_shot_retrieved,sum,naive thymus-derived CD4-positive alpha-beta T cell,93
+aida,1,few_shot_retrieved,sum,CD14-positive monocyte,73
+aida,1,few_shot_retrieved,sum,naive thymus-derived CD8-positive alpha-beta T cell,60
+aida,1,few_shot_retrieved,sum,CD16-positive CD56-dim natural killer cell human,59
+aida,1,few_shot_retrieved,sum,gamma-delta T cell,43
+aida,1,few_shot_retrieved,sum,central memory CD4-positive alpha-beta T cell,34
+aida,1,few_shot_retrieved,sum,CD14-low CD16-positive monocyte,23
+aida,1,few_shot_retrieved,sum,effector memory CD4-positive alpha-beta T cell,22
+aida,1,few_shot_retrieved,sum,CD8-positive alpha-beta memory T cell,18
+aida,1,few_shot_retrieved,sum,CD8-positive alpha-beta cytotoxic T cell,12
+aida,1,few_shot_retrieved,sum,monocyte,11
+aida,1,few_shot_retrieved,sum,naive B cell,9
+aida,1,few_shot_retrieved,sum,T cell,6
+aida,1,few_shot_retrieved,sum,regulatory T cell,6
+aida,1,few_shot_retrieved,sum,memory B cell,6
+aida,1,few_shot_retrieved,sum,platelet,6
+aida,1,few_shot_retrieved,sum,plasmacytoid dendritic cell,3
+aida,1,few_shot_retrieved,sum,mucosal invariant T cell,3
+aida,1,few_shot_retrieved,sum,CD4-positive alpha-beta cytotoxic T cell,3
+aida,1,few_shot_retrieved,sum,B cell,2
+aida,1,few_shot_retrieved,sum,CD1c-positive myeloid dendritic cell,2
+aida,1,few_shot_retrieved,sum,natural killer cell,2
+aida,1,few_shot_retrieved,sum,CD16-negative CD56-bright natural killer cell human,2
+aida,1,few_shot_retrieved,sum,CD8-positive alpha-beta T cell,1
+aida,1,few_shot_retrieved,sum,CD4-positive alpha-beta T cell,1
+aida,1,few_shot_retrieved,mean,naive thymus-derived CD4-positive alpha-beta T cell,109
+aida,1,few_shot_retrieved,mean,naive thymus-derived CD8-positive alpha-beta T cell,79
+aida,1,few_shot_retrieved,mean,CD14-positive monocyte,74
+aida,1,few_shot_retrieved,mean,CD16-positive CD56-dim natural killer cell human,72
+aida,1,few_shot_retrieved,mean,central memory CD4-positive alpha-beta T cell,30
+aida,1,few_shot_retrieved,mean,gamma-delta T cell,26
+aida,1,few_shot_retrieved,mean,CD14-low CD16-positive monocyte,24
+aida,1,few_shot_retrieved,mean,effector memory CD4-positive alpha-beta T cell,23
+aida,1,few_shot_retrieved,mean,CD8-positive alpha-beta memory T cell,15
+aida,1,few_shot_retrieved,mean,CD8-positive alpha-beta cytotoxic T cell,12
+aida,1,few_shot_retrieved,mean,monocyte,9
+aida,1,few_shot_retrieved,mean,platelet,6
+aida,1,few_shot_retrieved,mean,plasmacytoid dendritic cell,5
+aida,1,few_shot_retrieved,mean,naive B cell,4
+aida,1,few_shot_retrieved,mean,CD4-positive alpha-beta cytotoxic T cell,4
+aida,1,few_shot_retrieved,mean,CD16-negative CD56-bright natural killer cell human,3
+aida,1,few_shot_retrieved,mean,CD1c-positive myeloid dendritic cell,2
+aida,1,few_shot_retrieved,mean,memory B cell,2
+aida,1,few_shot_retrieved,mean,natural killer cell,1
+aida,1,few_shot_retrieved,calibrated,effector memory CD4-positive alpha-beta T cell,67
+aida,1,few_shot_retrieved,calibrated,plasmacytoid dendritic cell,52
+aida,1,few_shot_retrieved,calibrated,CD16-positive CD56-dim natural killer cell human,47
+aida,1,few_shot_retrieved,calibrated,conventional dendritic cell,44
+aida,1,few_shot_retrieved,calibrated,central memory CD4-positive alpha-beta T cell,37
+aida,1,few_shot_retrieved,calibrated,CD8-positive alpha-beta cytotoxic T cell,25
+aida,1,few_shot_retrieved,calibrated,CD1c-positive myeloid dendritic cell,23
+aida,1,few_shot_retrieved,calibrated,CD4-positive alpha-beta cytotoxic T cell,23
+aida,1,few_shot_retrieved,calibrated,CD14-low CD16-positive monocyte,21
+aida,1,few_shot_retrieved,calibrated,CD14-positive monocyte,21
+aida,1,few_shot_retrieved,calibrated,CD16-negative CD56-bright natural killer cell human,20
+aida,1,few_shot_retrieved,calibrated,CD8-positive alpha-beta memory T cell,20
+aida,1,few_shot_retrieved,calibrated,naive thymus-derived CD8-positive alpha-beta T cell,18
+aida,1,few_shot_retrieved,calibrated,natural killer cell,18
+aida,1,few_shot_retrieved,calibrated,double negative T regulatory cell,18
+aida,1,few_shot_retrieved,calibrated,naive thymus-derived CD4-positive alpha-beta T cell,15
+aida,1,few_shot_retrieved,calibrated,gamma-delta T cell,8
+aida,1,few_shot_retrieved,calibrated,regulatory T cell,6
+aida,1,few_shot_retrieved,calibrated,mucosal invariant T cell,5
+aida,1,few_shot_retrieved,calibrated,naive B cell,4
+aida,1,few_shot_retrieved,calibrated,mature B cell,3
+aida,1,few_shot_retrieved,calibrated,CD4-positive alpha-beta T cell,2
+aida,1,few_shot_retrieved,calibrated,monocyte,1
+aida,1,few_shot_retrieved,calibrated,erythrocyte,1
+aida,1,few_shot_retrieved,calibrated,memory B cell,1
+aida,2,majority_class,none,CD14-positive monocyte,500
+aida,2,knn_vote_genesets,none,naive thymus-derived CD4-positive alpha-beta T cell,119
+aida,2,knn_vote_genesets,none,CD14-positive monocyte,87
+aida,2,knn_vote_genesets,none,CD16-positive CD56-dim natural killer cell human,61
+aida,2,knn_vote_genesets,none,naive thymus-derived CD8-positive alpha-beta T cell,57
+aida,2,knn_vote_genesets,none,central memory CD4-positive alpha-beta T cell,49
+aida,2,knn_vote_genesets,none,CD8-positive alpha-beta cytotoxic T cell,43
+aida,2,knn_vote_genesets,none,CD14-low CD16-positive monocyte,18
+aida,2,knn_vote_genesets,none,memory B cell,15
+aida,2,knn_vote_genesets,none,CD8-positive alpha-beta memory T cell,10
+aida,2,knn_vote_genesets,none,platelet,8
+aida,2,knn_vote_genesets,none,mucosal invariant T cell,7
+aida,2,knn_vote_genesets,none,CD4-positive alpha-beta cytotoxic T cell,6
+aida,2,knn_vote_genesets,none,naive B cell,5
+aida,2,knn_vote_genesets,none,CD1c-positive myeloid dendritic cell,4
+aida,2,knn_vote_genesets,none,gamma-delta T cell,3
+aida,2,knn_vote_genesets,none,T cell,2
+aida,2,knn_vote_genesets,none,regulatory T cell,2
+aida,2,knn_vote_genesets,none,effector memory CD4-positive alpha-beta T cell,2
+aida,2,knn_vote_genesets,none,mature B cell,1
+aida,2,knn_vote_genesets,none,plasmacytoid dendritic cell,1
+aida,2,zero_shot,sum,T cell,496
+aida,2,zero_shot,sum,B cell,4
+aida,2,zero_shot,mean,plasmacytoid dendritic cell,500
+aida,2,zero_shot,calibrated,double negative T regulatory cell,477
+aida,2,zero_shot,calibrated,central memory CD4-positive alpha-beta T cell,21
+aida,2,zero_shot,calibrated,memory B cell,2
+aida,2,few_shot_random,sum,naive B cell,498
+aida,2,few_shot_random,sum,T cell,2
+aida,2,few_shot_random,mean,central memory CD4-positive alpha-beta T cell,276
+aida,2,few_shot_random,mean,naive thymus-derived CD4-positive alpha-beta T cell,224
+aida,2,few_shot_random,calibrated,plasmacytoid dendritic cell,500
+aida,2,few_shot_retrieved,sum,naive thymus-derived CD4-positive alpha-beta T cell,99
+aida,2,few_shot_retrieved,sum,naive thymus-derived CD8-positive alpha-beta T cell,79
+aida,2,few_shot_retrieved,sum,CD14-positive monocyte,78
+aida,2,few_shot_retrieved,sum,CD16-positive CD56-dim natural killer cell human,42
+aida,2,few_shot_retrieved,sum,central memory CD4-positive alpha-beta T cell,37
+aida,2,few_shot_retrieved,sum,gamma-delta T cell,27
+aida,2,few_shot_retrieved,sum,CD8-positive alpha-beta cytotoxic T cell,24
+aida,2,few_shot_retrieved,sum,effector memory CD4-positive alpha-beta T cell,24
+aida,2,few_shot_retrieved,sum,CD14-low CD16-positive monocyte,20
+aida,2,few_shot_retrieved,sum,memory B cell,10
+aida,2,few_shot_retrieved,sum,CD8-positive alpha-beta memory T cell,9
+aida,2,few_shot_retrieved,sum,naive B cell,9
+aida,2,few_shot_retrieved,sum,monocyte,8
+aida,2,few_shot_retrieved,sum,platelet,8
+aida,2,few_shot_retrieved,sum,regulatory T cell,6
+aida,2,few_shot_retrieved,sum,natural killer cell,6
+aida,2,few_shot_retrieved,sum,mucosal invariant T cell,3
+aida,2,few_shot_retrieved,sum,T cell,3
+aida,2,few_shot_retrieved,sum,CD1c-positive myeloid dendritic cell,3
+aida,2,few_shot_retrieved,sum,CD8-positive alpha-beta T cell,2
+aida,2,few_shot_retrieved,sum,CD4-positive alpha-beta cytotoxic T cell,2
+aida,2,few_shot_retrieved,sum,B cell,1
+aida,2,few_shot_retrieved,mean,naive thymus-derived CD4-positive alpha-beta T cell,113
+aida,2,few_shot_retrieved,mean,naive thymus-derived CD8-positive alpha-beta T cell,91
+aida,2,few_shot_retrieved,mean,CD14-positive monocyte,80
+aida,2,few_shot_retrieved,mean,CD16-positive CD56-dim natural killer cell human,51
+aida,2,few_shot_retrieved,mean,central memory CD4-positive alpha-beta T cell,35
+aida,2,few_shot_retrieved,mean,CD8-positive alpha-beta cytotoxic T cell,29
+aida,2,few_shot_retrieved,mean,effector memory CD4-positive alpha-beta T cell,27
+aida,2,few_shot_retrieved,mean,CD14-low CD16-positive monocyte,22
+aida,2,few_shot_retrieved,mean,CD8-positive alpha-beta memory T cell,13
+aida,2,few_shot_retrieved,mean,gamma-delta T cell,11
+aida,2,few_shot_retrieved,mean,platelet,8
+aida,2,few_shot_retrieved,mean,naive B cell,5
+aida,2,few_shot_retrieved,mean,monocyte,4
+aida,2,few_shot_retrieved,mean,CD1c-positive myeloid dendritic cell,3
+aida,2,few_shot_retrieved,mean,mucosal invariant T cell,2
+aida,2,few_shot_retrieved,mean,CD4-positive alpha-beta cytotoxic T cell,2
+aida,2,few_shot_retrieved,mean,natural killer cell,1
+aida,2,few_shot_retrieved,mean,memory B cell,1
+aida,2,few_shot_retrieved,mean,CD8-positive alpha-beta T cell,1
+aida,2,few_shot_retrieved,mean,CD4-positive alpha-beta T cell,1
+aida,2,few_shot_retrieved,calibrated,effector memory CD4-positive alpha-beta T cell,79
+aida,2,few_shot_retrieved,calibrated,plasmacytoid dendritic cell,59
+aida,2,few_shot_retrieved,calibrated,CD16-positive CD56-dim natural killer cell human,45
+aida,2,few_shot_retrieved,calibrated,conventional dendritic cell,37
+aida,2,few_shot_retrieved,calibrated,central memory CD4-positive alpha-beta T cell,36
+aida,2,few_shot_retrieved,calibrated,CD14-positive monocyte,30
+aida,2,few_shot_retrieved,calibrated,CD8-positive alpha-beta cytotoxic T cell,24
+aida,2,few_shot_retrieved,calibrated,CD4-positive alpha-beta cytotoxic T cell,24
+aida,2,few_shot_retrieved,calibrated,CD1c-positive myeloid dendritic cell,24
+aida,2,few_shot_retrieved,calibrated,double negative T regulatory cell,23
+aida,2,few_shot_retrieved,calibrated,naive thymus-derived CD8-positive alpha-beta T cell,20
+aida,2,few_shot_retrieved,calibrated,CD16-negative CD56-bright natural killer cell human,19
+aida,2,few_shot_retrieved,calibrated,naive thymus-derived CD4-positive alpha-beta T cell,18
+aida,2,few_shot_retrieved,calibrated,CD8-positive alpha-beta memory T cell,17
+aida,2,few_shot_retrieved,calibrated,natural killer cell,12
+aida,2,few_shot_retrieved,calibrated,CD14-low CD16-positive monocyte,10
+aida,2,few_shot_retrieved,calibrated,mucosal invariant T cell,6
+aida,2,few_shot_retrieved,calibrated,gamma-delta T cell,5
+aida,2,few_shot_retrieved,calibrated,mature B cell,4
+aida,2,few_shot_retrieved,calibrated,naive B cell,2
+aida,2,few_shot_retrieved,calibrated,CD4-positive alpha-beta T cell,2
+aida,2,few_shot_retrieved,calibrated,regulatory T cell,2
+aida,2,few_shot_retrieved,calibrated,platelet,1
+aida,2,few_shot_retrieved,calibrated,CD141-positive myeloid dendritic cell,1
+aida,3,majority_class,none,CD14-positive monocyte,500
+aida,3,knn_vote_genesets,none,naive thymus-derived CD4-positive alpha-beta T cell,100
+aida,3,knn_vote_genesets,none,CD14-positive monocyte,88
+aida,3,knn_vote_genesets,none,central memory CD4-positive alpha-beta T cell,84
+aida,3,knn_vote_genesets,none,CD8-positive alpha-beta cytotoxic T cell,54
+aida,3,knn_vote_genesets,none,CD16-positive CD56-dim natural killer cell human,49
+aida,3,knn_vote_genesets,none,naive thymus-derived CD8-positive alpha-beta T cell,44
+aida,3,knn_vote_genesets,none,CD14-low CD16-positive monocyte,20
+aida,3,knn_vote_genesets,none,memory B cell,10
+aida,3,knn_vote_genesets,none,CD8-positive alpha-beta memory T cell,7
+aida,3,knn_vote_genesets,none,mucosal invariant T cell,7
+aida,3,knn_vote_genesets,none,effector memory CD4-positive alpha-beta T cell,6
+aida,3,knn_vote_genesets,none,CD1c-positive myeloid dendritic cell,6
+aida,3,knn_vote_genesets,none,gamma-delta T cell,6
+aida,3,knn_vote_genesets,none,CD4-positive alpha-beta cytotoxic T cell,5
+aida,3,knn_vote_genesets,none,platelet,4
+aida,3,knn_vote_genesets,none,naive B cell,3
+aida,3,knn_vote_genesets,none,CD4-positive alpha-beta T cell,3
+aida,3,knn_vote_genesets,none,monocyte,1
+aida,3,knn_vote_genesets,none,regulatory T cell,1
+aida,3,knn_vote_genesets,none,B cell,1
+aida,3,knn_vote_genesets,none,mature B cell,1
+aida,3,zero_shot,sum,T cell,494
+aida,3,zero_shot,sum,B cell,6
+aida,3,zero_shot,mean,plasmacytoid dendritic cell,500
+aida,3,zero_shot,calibrated,double negative T regulatory cell,470
+aida,3,zero_shot,calibrated,central memory CD4-positive alpha-beta T cell,29
+aida,3,zero_shot,calibrated,memory B cell,1
+aida,3,few_shot_random,sum,gamma-delta T cell,497
+aida,3,few_shot_random,sum,naive B cell,2
+aida,3,few_shot_random,sum,regulatory T cell,1
+aida,3,few_shot_random,mean,central memory CD4-positive alpha-beta T cell,497
+aida,3,few_shot_random,mean,effector memory CD4-positive alpha-beta T cell,3
+aida,3,few_shot_random,calibrated,double negative T regulatory cell,398
+aida,3,few_shot_random,calibrated,plasmacytoid dendritic cell,102
+aida,3,few_shot_retrieved,sum,naive thymus-derived CD4-positive alpha-beta T cell,88
+aida,3,few_shot_retrieved,sum,CD14-positive monocyte,84
+aida,3,few_shot_retrieved,sum,naive thymus-derived CD8-positive alpha-beta T cell,74
+aida,3,few_shot_retrieved,sum,central memory CD4-positive alpha-beta T cell,56
+aida,3,few_shot_retrieved,sum,CD16-positive CD56-dim natural killer cell human,34
+aida,3,few_shot_retrieved,sum,effector memory CD4-positive alpha-beta T cell,32
+aida,3,few_shot_retrieved,sum,gamma-delta T cell,26
+aida,3,few_shot_retrieved,sum,CD14-low CD16-positive monocyte,19
+aida,3,few_shot_retrieved,sum,CD8-positive alpha-beta cytotoxic T cell,19
+aida,3,few_shot_retrieved,sum,CD8-positive alpha-beta memory T cell,14
+aida,3,few_shot_retrieved,sum,naive B cell,10
+aida,3,few_shot_retrieved,sum,CD1c-positive myeloid dendritic cell,6
+aida,3,few_shot_retrieved,sum,CD4-positive alpha-beta cytotoxic T cell,6
+aida,3,few_shot_retrieved,sum,monocyte,6
+aida,3,few_shot_retrieved,sum,memory B cell,6
+aida,3,few_shot_retrieved,sum,natural killer cell,4
+aida,3,few_shot_retrieved,sum,platelet,4
+aida,3,few_shot_retrieved,sum,CD4-positive alpha-beta T cell,4
+aida,3,few_shot_retrieved,sum,T cell,3
+aida,3,few_shot_retrieved,sum,CD8-positive alpha-beta T cell,2
+aida,3,few_shot_retrieved,sum,plasmacytoid dendritic cell,1
+aida,3,few_shot_retrieved,sum,CD16-negative CD56-bright natural killer cell human,1
+aida,3,few_shot_retrieved,sum,regulatory T cell,1
+aida,3,few_shot_retrieved,mean,naive thymus-derived CD4-positive alpha-beta T cell,101
+aida,3,few_shot_retrieved,mean,naive thymus-derived CD8-positive alpha-beta T cell,86
+aida,3,few_shot_retrieved,mean,CD14-positive monocyte,83
+aida,3,few_shot_retrieved,mean,central memory CD4-positive alpha-beta T cell,46
+aida,3,few_shot_retrieved,mean,CD16-positive CD56-dim natural killer cell human,45
+aida,3,few_shot_retrieved,mean,effector memory CD4-positive alpha-beta T cell,35
+aida,3,few_shot_retrieved,mean,CD14-low CD16-positive monocyte,21
+aida,3,few_shot_retrieved,mean,CD8-positive alpha-beta cytotoxic T cell,20
+aida,3,few_shot_retrieved,mean,gamma-delta T cell,17
+aida,3,few_shot_retrieved,mean,CD8-positive alpha-beta memory T cell,14
+aida,3,few_shot_retrieved,mean,CD4-positive alpha-beta cytotoxic T cell,7
+aida,3,few_shot_retrieved,mean,CD1c-positive myeloid dendritic cell,6
+aida,3,few_shot_retrieved,mean,monocyte,5
+aida,3,few_shot_retrieved,mean,naive B cell,4
+aida,3,few_shot_retrieved,mean,platelet,4
+aida,3,few_shot_retrieved,mean,CD4-positive alpha-beta T cell,3
+aida,3,few_shot_retrieved,mean,plasmacytoid dendritic cell,1
+aida,3,few_shot_retrieved,mean,CD16-negative CD56-bright natural killer cell human,1
+aida,3,few_shot_retrieved,mean,natural killer cell,1
+aida,3,few_shot_retrieved,calibrated,effector memory CD4-positive alpha-beta T cell,72
+aida,3,few_shot_retrieved,calibrated,plasmacytoid dendritic cell,62
+aida,3,few_shot_retrieved,calibrated,conventional dendritic cell,55
+aida,3,few_shot_retrieved,calibrated,central memory CD4-positive alpha-beta T cell,45
+aida,3,few_shot_retrieved,calibrated,CD16-positive CD56-dim natural killer cell human,41
+aida,3,few_shot_retrieved,calibrated,CD14-positive monocyte,30
+aida,3,few_shot_retrieved,calibrated,double negative T regulatory cell,27
+aida,3,few_shot_retrieved,calibrated,CD8-positive alpha-beta cytotoxic T cell,24
+aida,3,few_shot_retrieved,calibrated,CD1c-positive myeloid dendritic cell,18
+aida,3,few_shot_retrieved,calibrated,CD4-positive alpha-beta cytotoxic T cell,18
+aida,3,few_shot_retrieved,calibrated,naive thymus-derived CD8-positive alpha-beta T cell,17
+aida,3,few_shot_retrieved,calibrated,natural killer cell,17
+aida,3,few_shot_retrieved,calibrated,CD14-low CD16-positive monocyte,15
+aida,3,few_shot_retrieved,calibrated,CD16-negative CD56-bright natural killer cell human,14
+aida,3,few_shot_retrieved,calibrated,naive thymus-derived CD4-positive alpha-beta T cell,13
+aida,3,few_shot_retrieved,calibrated,CD8-positive alpha-beta memory T cell,10
+aida,3,few_shot_retrieved,calibrated,regulatory T cell,6
+aida,3,few_shot_retrieved,calibrated,mucosal invariant T cell,6
+aida,3,few_shot_retrieved,calibrated,gamma-delta T cell,3
+aida,3,few_shot_retrieved,calibrated,naive B cell,2
+aida,3,few_shot_retrieved,calibrated,memory B cell,2
+aida,3,few_shot_retrieved,calibrated,CD4-positive alpha-beta T cell,2
+aida,3,few_shot_retrieved,calibrated,mature B cell,1
+ok,1,majority_class,none,0,500
+ok,1,knn_vote_genesets,none,0,288
+ok,1,knn_vote_genesets,none,3,103
+ok,1,knn_vote_genesets,none,14,37
+ok,1,knn_vote_genesets,none,4,20
+ok,1,knn_vote_genesets,none,9,19
+ok,1,knn_vote_genesets,none,12,13
+ok,1,knn_vote_genesets,none,13,7
+ok,1,knn_vote_genesets,none,1,6
+ok,1,knn_vote_genesets,none,10,6
+ok,1,knn_vote_genesets,none,5,1
+ok,1,zero_shot,sum,1,499
+ok,1,zero_shot,sum,0,1
+ok,1,zero_shot,mean,1,499
+ok,1,zero_shot,mean,0,1
+ok,1,zero_shot,calibrated,15,455
+ok,1,zero_shot,calibrated,9,43
+ok,1,zero_shot,calibrated,13,2
+ok,1,few_shot_random,sum,1,500
+ok,1,few_shot_random,mean,1,500
+ok,1,few_shot_random,calibrated,9,482
+ok,1,few_shot_random,calibrated,4,10
+ok,1,few_shot_random,calibrated,14,8
+ok,1,few_shot_retrieved,sum,0,276
+ok,1,few_shot_retrieved,sum,3,89
+ok,1,few_shot_retrieved,sum,4,38
+ok,1,few_shot_retrieved,sum,14,36
+ok,1,few_shot_retrieved,sum,9,19
+ok,1,few_shot_retrieved,sum,1,12
+ok,1,few_shot_retrieved,sum,12,8
+ok,1,few_shot_retrieved,sum,13,5
+ok,1,few_shot_retrieved,sum,10,5
+ok,1,few_shot_retrieved,sum,5,4
+ok,1,few_shot_retrieved,sum,2,3
+ok,1,few_shot_retrieved,sum,6,3
+ok,1,few_shot_retrieved,sum,15,2
+ok,1,few_shot_retrieved,mean,0,276
+ok,1,few_shot_retrieved,mean,3,89
+ok,1,few_shot_retrieved,mean,4,38
+ok,1,few_shot_retrieved,mean,14,36
+ok,1,few_shot_retrieved,mean,9,19
+ok,1,few_shot_retrieved,mean,1,12
+ok,1,few_shot_retrieved,mean,12,8
+ok,1,few_shot_retrieved,mean,13,5
+ok,1,few_shot_retrieved,mean,10,5
+ok,1,few_shot_retrieved,mean,5,4
+ok,1,few_shot_retrieved,mean,2,3
+ok,1,few_shot_retrieved,mean,6,3
+ok,1,few_shot_retrieved,mean,15,2
+ok,1,few_shot_retrieved,calibrated,4,121
+ok,1,few_shot_retrieved,calibrated,15,77
+ok,1,few_shot_retrieved,calibrated,12,61
+ok,1,few_shot_retrieved,calibrated,5,55
+ok,1,few_shot_retrieved,calibrated,14,41
+ok,1,few_shot_retrieved,calibrated,3,29
+ok,1,few_shot_retrieved,calibrated,0,23
+ok,1,few_shot_retrieved,calibrated,9,21
+ok,1,few_shot_retrieved,calibrated,10,19
+ok,1,few_shot_retrieved,calibrated,13,18
+ok,1,few_shot_retrieved,calibrated,1,11
+ok,1,few_shot_retrieved,calibrated,8,11
+ok,1,few_shot_retrieved,calibrated,6,8
+ok,1,few_shot_retrieved,calibrated,2,5
+ok,2,majority_class,none,0,500
+ok,2,knn_vote_genesets,none,0,312
+ok,2,knn_vote_genesets,none,3,76
+ok,2,knn_vote_genesets,none,14,48
+ok,2,knn_vote_genesets,none,4,14
+ok,2,knn_vote_genesets,none,9,13
+ok,2,knn_vote_genesets,none,13,10
+ok,2,knn_vote_genesets,none,12,9
+ok,2,knn_vote_genesets,none,10,9
+ok,2,knn_vote_genesets,none,1,5
+ok,2,knn_vote_genesets,none,5,2
+ok,2,knn_vote_genesets,none,15,1
+ok,2,knn_vote_genesets,none,6,1
+ok,2,zero_shot,sum,1,498
+ok,2,zero_shot,sum,0,2
+ok,2,zero_shot,mean,1,498
+ok,2,zero_shot,mean,0,2
+ok,2,zero_shot,calibrated,15,452
+ok,2,zero_shot,calibrated,9,47
+ok,2,zero_shot,calibrated,13,1
+ok,2,few_shot_random,sum,1,359
+ok,2,few_shot_random,sum,4,141
+ok,2,few_shot_random,mean,1,359
+ok,2,few_shot_random,mean,4,141
+ok,2,few_shot_random,calibrated,6,461
+ok,2,few_shot_random,calibrated,9,36
+ok,2,few_shot_random,calibrated,4,1
+ok,2,few_shot_random,calibrated,13,1
+ok,2,few_shot_random,calibrated,0,1
+ok,2,few_shot_retrieved,sum,0,294
+ok,2,few_shot_retrieved,sum,3,62
+ok,2,few_shot_retrieved,sum,14,52
+ok,2,few_shot_retrieved,sum,1,23
+ok,2,few_shot_retrieved,sum,4,23
+ok,2,few_shot_retrieved,sum,9,13
+ok,2,few_shot_retrieved,sum,13,10
+ok,2,few_shot_retrieved,sum,10,7
+ok,2,few_shot_retrieved,sum,5,6
+ok,2,few_shot_retrieved,sum,12,5
+ok,2,few_shot_retrieved,sum,15,2
+ok,2,few_shot_retrieved,sum,6,2
+ok,2,few_shot_retrieved,sum,2,1
+ok,2,few_shot_retrieved,mean,0,294
+ok,2,few_shot_retrieved,mean,3,62
+ok,2,few_shot_retrieved,mean,14,52
+ok,2,few_shot_retrieved,mean,1,23
+ok,2,few_shot_retrieved,mean,4,23
+ok,2,few_shot_retrieved,mean,9,13
+ok,2,few_shot_retrieved,mean,13,10
+ok,2,few_shot_retrieved,mean,10,7
+ok,2,few_shot_retrieved,mean,5,6
+ok,2,few_shot_retrieved,mean,12,5
+ok,2,few_shot_retrieved,mean,15,2
+ok,2,few_shot_retrieved,mean,6,2
+ok,2,few_shot_retrieved,mean,2,1
+ok,2,few_shot_retrieved,calibrated,4,124
+ok,2,few_shot_retrieved,calibrated,15,91
+ok,2,few_shot_retrieved,calibrated,12,57
+ok,2,few_shot_retrieved,calibrated,5,43
+ok,2,few_shot_retrieved,calibrated,14,36
+ok,2,few_shot_retrieved,calibrated,10,28
+ok,2,few_shot_retrieved,calibrated,13,25
+ok,2,few_shot_retrieved,calibrated,0,23
+ok,2,few_shot_retrieved,calibrated,3,17
+ok,2,few_shot_retrieved,calibrated,1,15
+ok,2,few_shot_retrieved,calibrated,9,14
+ok,2,few_shot_retrieved,calibrated,6,13
+ok,2,few_shot_retrieved,calibrated,2,10
+ok,2,few_shot_retrieved,calibrated,8,4
+ok,3,majority_class,none,0,500
+ok,3,knn_vote_genesets,none,0,318
+ok,3,knn_vote_genesets,none,3,63
+ok,3,knn_vote_genesets,none,4,30
+ok,3,knn_vote_genesets,none,14,27
+ok,3,knn_vote_genesets,none,12,20
+ok,3,knn_vote_genesets,none,9,14
+ok,3,knn_vote_genesets,none,13,14
+ok,3,knn_vote_genesets,none,10,6
+ok,3,knn_vote_genesets,none,1,3
+ok,3,knn_vote_genesets,none,6,3
+ok,3,knn_vote_genesets,none,8,1
+ok,3,knn_vote_genesets,none,15,1
+ok,3,zero_shot,sum,1,498
+ok,3,zero_shot,sum,0,2
+ok,3,zero_shot,mean,1,498
+ok,3,zero_shot,mean,0,2
+ok,3,zero_shot,calibrated,15,442
+ok,3,zero_shot,calibrated,9,51
+ok,3,zero_shot,calibrated,13,4
+ok,3,zero_shot,calibrated,12,3
+ok,3,few_shot_random,sum,4,484
+ok,3,few_shot_random,sum,1,16
+ok,3,few_shot_random,mean,4,484
+ok,3,few_shot_random,mean,1,16
+ok,3,few_shot_random,calibrated,9,497
+ok,3,few_shot_random,calibrated,0,3
+ok,3,few_shot_retrieved,sum,0,313
+ok,3,few_shot_retrieved,sum,3,62
+ok,3,few_shot_retrieved,sum,4,34
+ok,3,few_shot_retrieved,sum,14,21
+ok,3,few_shot_retrieved,sum,1,16
+ok,3,few_shot_retrieved,sum,13,15
+ok,3,few_shot_retrieved,sum,9,12
+ok,3,few_shot_retrieved,sum,12,9
+ok,3,few_shot_retrieved,sum,10,7
+ok,3,few_shot_retrieved,sum,6,5
+ok,3,few_shot_retrieved,sum,2,2
+ok,3,few_shot_retrieved,sum,15,2
+ok,3,few_shot_retrieved,sum,8,1
+ok,3,few_shot_retrieved,sum,5,1
+ok,3,few_shot_retrieved,mean,0,313
+ok,3,few_shot_retrieved,mean,3,62
+ok,3,few_shot_retrieved,mean,4,34
+ok,3,few_shot_retrieved,mean,14,21
+ok,3,few_shot_retrieved,mean,1,16
+ok,3,few_shot_retrieved,mean,13,15
+ok,3,few_shot_retrieved,mean,9,12
+ok,3,few_shot_retrieved,mean,12,9
+ok,3,few_shot_retrieved,mean,10,7
+ok,3,few_shot_retrieved,mean,6,5
+ok,3,few_shot_retrieved,mean,2,2
+ok,3,few_shot_retrieved,mean,15,2
+ok,3,few_shot_retrieved,mean,8,1
+ok,3,few_shot_retrieved,mean,5,1
+ok,3,few_shot_retrieved,calibrated,4,147
+ok,3,few_shot_retrieved,calibrated,15,82
+ok,3,few_shot_retrieved,calibrated,12,54
+ok,3,few_shot_retrieved,calibrated,5,43
+ok,3,few_shot_retrieved,calibrated,14,28
+ok,3,few_shot_retrieved,calibrated,10,23
+ok,3,few_shot_retrieved,calibrated,0,22
+ok,3,few_shot_retrieved,calibrated,9,19
+ok,3,few_shot_retrieved,calibrated,13,19
+ok,3,few_shot_retrieved,calibrated,3,18
+ok,3,few_shot_retrieved,calibrated,2,14
+ok,3,few_shot_retrieved,calibrated,6,12
+ok,3,few_shot_retrieved,calibrated,1,10
+ok,3,few_shot_retrieved,calibrated,8,9

@@ -58,13 +58,14 @@ Two threat models, kept separate throughout:
 
 ### Round 3 results so far (details in RESULTS.md)
 - **scGPT:** memorizes real content. Redrawn noise keeps seen AUC at 0.91-1.00.
-- **50 and 100 donors (new):** unseen-cell AUC is still 0.65-0.71 at 50 and 0.59-0.64 at 100, vs a null of 0.50. Leakage shrinks with cohort size but hasn't vanished by 100.
+- **50, 100 and 200 donors:** unseen-cell AUC is 0.65-0.71 at 50, 0.59-0.64 at 100, and 0.57 at 200 (OneK1K only), vs a null of 0.50. Donor-level leakage shrinks with cohort size but is still detectable at 200. Seen cells stay at 0.99-1.00 for full and last2 at every size.
 - **20 donors:** with nulls trained the same way (about 0.51), unseen-cell AUC is 0.72-0.81. Donor-level leakage is real here.
 - **Olmo:**
   - **Instruction tuning works:** AIDA F1 0.41-0.46, accuracy about 0.67.
   - **Real gene names barely beat permuted names** (+0.01-0.05).
   - **It leaks its donors under a shadow attack:** seen 1.00, unseen up to 0.87.
-  - **The prompting comparison is pending:** my first scoring was unfair to prompting, and a re-run is queued.
+  - **Fine-tuning vs prompting (fair re-run):** with random examples, prompting is near chance. With the 8 most similar training cells as examples, it reaches accuracy 0.45-0.50, but a plain vote over those same 8 cells does better (0.53-0.56). Fine-tuning reaches 0.68-0.73. So training bought about +0.2 F1, mainly because it can learn from thousands of cells instead of 8.
+  - **Interview answer in one line:** "Prompting a 1B model was a worse nearest-neighbor classifier; fine-tuning with LoRA added about 0.2 F1, at the cost of the weights memorizing donors, which I measured with shadow-model attacks." 
 
 ## 6. Questions to be able to answer aloud
 
@@ -81,9 +82,9 @@ Hands-on, in `learn/` when you want it: SVD of a full fine-tuning update (is it 
 
 See "Corrections log" in RESULTS.md. Short version: donor-level leakage does not obviously fade by 50 donors; scGPT "barely leaking" was early stopping; the scGPT binning "bug" is unproven; LoRA equals freezing only at equal rates; scGPT pretraining overlap is very likely but unverified; null and cell-type corrections were chosen post hoc, so they are exploratory.
 
-## 8. Still running
+## 8. Status
 
-`tmux attach -t scfm_round3`, progress in `logs/chain.status`. Order: tie noise, shadows at 20, Olmo, shadows at 50, 100 (both datasets), 200 (OneK1K). Expect several days. The last steps are the longest; each is restartable and skips finished work.
+`tmux attach -t scfm_round3`, progress in `logs/chain.status`. Nothing is running. Round 3 finished 2026-12-06.
 
 ## 9. What this project does not cover
 

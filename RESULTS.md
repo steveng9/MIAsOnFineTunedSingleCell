@@ -470,7 +470,7 @@ full 0.87 / 0.93, last2 0.84 / 0.91, LoRA r8 0.86 / 0.77, head 0.59 / 0.65, kNN 
 - "Every donor was in scGPT's pretraining": very likely, not verified.
 - The paired-null and type-centering analyses were chosen after seeing nulls misbehave; treat them as exploratory.
 
-## Round 3 (started 2026-12-01, running; results will be added here)
+## Round 3 (2026-12-01 to 2026-12-06, complete)
 
 Queue `scripts/launch_round3.sh`, status in `logs/chain.status`. Design notes in `LEARNING_LOG.md`; plain-language explanations in `docs/STUDY_GUIDE.md`.
 1. `exp_scgpt_tienoise.py` to `results/scgpt_tienoise.csv`: does scGPT's AUC survive redrawn tie noise?
@@ -536,7 +536,7 @@ Cell-type macro-F1 (accuracy), mean of 3 trials; trial SD 0.01-0.07:
 
 - **Language grounding of gene names adds little at 1B scale:** real names beat permuted by 0.01-0.05 F1, within about 2 trial SDs. OneK1K labels are cluster numbers, so only gene names can carry language there.
 - **Fine-tuned Olmo is below Geneformer:** AIDA F1 at 50 donors is 0.46 for Olmo vs 0.62-0.69 for Geneformer (Phase 5, all cells). Olmo sees only 50 genes and their order.
-- **Prompting results are not a fair test yet.** Accuracy is below the most-common-class rate, which points to the scoring (summed log-probability favors short labels). `exp_olmo_icl.py` re-scores with per-token means and contextual calibration, adds retrieved examples, and adds majority and kNN baselines. It is queued after round 3.
+- **Prompting results are not a fair test yet.** Accuracy is below the most-common-class rate, which points to the scoring (summed log-probability favors short labels). `exp_olmo_icl.py` re-scores with per-token means and contextual calibration, adds retrieved examples, and adds majority and kNN baselines. It is queued after round 3. *Superseded: see "Fine-tuning vs in-context learning, fair version" below.*
 
 Privacy at 20 donors, pooled AUC, LiRA target (calibrated attack in brackets). Nulls are 0.49-0.51.
 
@@ -581,3 +581,37 @@ Pooled AUC, mean of 3 trials; LiRA target (calibrated in brackets). Matched null
 - **Trial range:** 0.54-0.67. The AIDA within-country values are 0.64-0.69.
 - **Trend in unseen-cell (donor-level) AUC:** about 0.78 at 20 donors, 0.68 at 50, 0.62 at 100 (mean of configs and datasets). It falls steadily but is still 2.5-3.5 null SDs above 0.5 at 100 donors.
 - **Head-only training:** the shadow attack gets 0.85-0.95 on seen cells, against 0.57-0.59 for the calibrated attack.
+
+#### Shadow attack at 200 donors, OneK1K only (2026-12-05)
+
+Pooled AUC, mean of 3 trials; LiRA target (calibrated in brackets). Matched null 0.50, SD of one null AUC 0.03-0.04. AIDA has no donors outside its 200-donor split, so it can't be run there. Source: `results/shadow_scale.csv`, nd=200.
+
+| | Unseen OneK1K | Seen OneK1K |
+|---|---|---|
+| full | 0.57 (0.54) | 1.00 (0.91) |
+| last2 | 0.57 (0.53) | 0.99 (0.65) |
+| head | 0.57 (0.53) | 0.84 (0.57) |
+
+- **Trend in unseen-cell (donor-level) AUC, OneK1K:** 0.76 at 20 donors, 0.67 at 50, 0.62 at 100, 0.57 at 200. It is still about 2 null SDs above 0.5 at 200 donors, a small but measurable effect.
+- **Seen cells stay fully exposed:** full and last2 reach 0.99-1.00 at 200 donors. Leakage about the exact training cells doesn't fade with cohort size; only the donor-level spillover does.
+
+#### Fine-tuning vs in-context learning, fair version (2026-12-06)
+
+`scripts/exp_olmo_icl.py`. OLMo-2 1B, 50 donors, 3 trials, the first 500 test cells of `exp_olmo.py`'s test draw (held-out donors). Macro F1 (accuracy), mean of 3 trials. Source: `results/olmo_icl.csv`. Fine-tuned rows come from `results/olmo_utility.csv` (1,000 test cells, same draw), so they aren't scored on exactly the same 500 cells.
+
+| Method | AIDA | OneK1K |
+|---|---|---|
+| Most common class | 0.01 (0.16) | 0.04 (0.36) |
+| Zero-shot, best scoring | 0.00 (0.02) | 0.01 (0.04) |
+| Few-shot, 14 random examples, best scoring | 0.01 (0.08) | 0.01 (0.06) |
+| Few-shot, 8 retrieved examples, per-token mean | 0.25 (0.45) | 0.36 (0.50) |
+| Few-shot, 8 retrieved, contextual calibration | 0.09 (0.17) | 0.12 (0.11) |
+| kNN vote over the same 8 retrieved cells (no LLM) | 0.34 (0.53) | 0.39 (0.56) |
+| Fine-tuned (SFT, LoRA r=16) | 0.46 (0.68) | 0.57 (0.73) |
+
+- **Retrieval is what makes prompting work.** With random examples, the model barely beats chance. With the 8 most similar training cells as examples (Jaccard similarity of gene sets), accuracy jumps to 0.45-0.50.
+- **The LLM adds nothing over the examples it is shown.** A plain majority vote over the same 8 retrieved cells beats the LLM reading them (F1 +0.03 to +0.09). At 1B scale, prompting is a worse nearest-neighbor classifier.
+- **Fine-tuning buys about +0.2 F1 and +0.2 accuracy over the best prompting,** and +0.1 to +0.2 over kNN. Training can use thousands of labeled cells; the prompt fits at most 8-14.
+- **Contextual calibration hurt here.** Subtracting the "Cell sentence: N/A" prior cut F1 from 0.25 to 0.09. The content-free prior isn't a good estimate of label bias when the examples already carry most of the signal.
+- **Summed vs mean log-probability:** nearly identical for retrieved few-shot; the first run's poor prompting came from random examples, not mainly from the scoring.
+- **Privacy cost (from the 20-donor runs):** the fine-tuned model's weights leak membership (seen 0.99-1.00, unseen 0.60-0.82). Prompting stores no data in weights, but retrieved examples put member cells into the prompt, which leaks them through the outputs instead. That attack wasn't run.
